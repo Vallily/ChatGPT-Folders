@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChatGPT Folders · 设置</title>
+<style>
+:root{color-scheme:light dark;font:15px/1.55 system-ui,sans-serif}
+body{max-width:580px;margin:12vh auto;padding:0 24px}h1{font-size:26px;font-weight:600}
+label{display:flex;align-items:center;gap:24px;border-block:1px solid color-mix(in srgb,CanvasText 15%,transparent);padding:20px 0;cursor:pointer}
+label span{flex:1}small{display:block;margin-top:4px;opacity:.7}input{width:20px;height:20px;accent-color:CanvasText}
+details{margin-top:24px}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+select{font:inherit;padding:5px 8px;border:1px solid color-mix(in srgb,CanvasText 22%,transparent);border-radius:8px;background:Canvas;color:CanvasText}
+</style><h1>侧栏设置</h1>
+<label><span>新标签页打开时<small>可固定打开指定页签，或沿用上次手动切换到的页签。刷新时保留本页选择。</small></span><select id="startup-view" disabled><option value="last">沿用上次选择</option><option>默认</option><option>项目</option><option>聊天</option></select></label>
+<label><span>自动收起页签栏<small>鼠标靠近侧栏底边时展开。可以用页签栏右侧的图钉固定。</small></span><input id="auto-hide-tab-bar" type="checkbox" role="switch" disabled></label>
+<label><span>显示文件夹内的已归档聊天<small>在「聊天」页的原文件夹中显示，并标记为已归档。</small></span><input id="archived-in-folders" type="checkbox" role="switch" disabled></label>
+<p role="status"></p><section><h2>聊天目录</h2><button id="sync" type="button" disabled>补全聊天目录</button><p id="catalog-result" role="status"></p></section><section><h2>备份与恢复</h2><button type="button" id="export-backup">下载备份</button> <button type="button" id="import-backup">导入备份</button>
+<input type="file" id="backup-file" accept=".json,application/json" hidden><p id="backup-feedback" role="status"></p></section>
+<details><summary>官网兼容性日志</summary><p id="host-build"></p><pre id="host-log"></pre></details>
+<dialog id="backup-review" aria-labelledby="review-heading"><h2 id="review-heading">导入备份？</h2><p></p><button value="cancel" autofocus>取消</button> <button value="restore">确认导入</button></dialog>
+<script src="spaces.js"></script><script src="backup-format.js"></script><script src="backup-ui.js"></script><script src="compatibility.js"></script><script src="options.js"></script></html>

@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "ChatGPT Folders",
+  "version": "0.8.12",
+  "description": "在官网侧栏整理当前工作区的聊天与本地文件夹。",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*"
+      ],
+      "css": ["tab-interface.css","space-manager.css"],
+      "js": [
+        "compatibility.js",
+        "tab-interface.js",
+        "icons.js",
+        "drag.js",
+        "folder-row.js",
+        "menu-adapter.js",
+        "catalog.js",
+        "chat-row.js",
+        "spaces.js",
+        "space-manager.js",
+        "folder-features.js",
+        "workspace.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "js": [
+        "native-index.js",
+        "native-row.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_start",
+      "matches": [
+        "https://chatgpt.com/*"
+      ]
+    }
+  ],
+  "permissions": [
+    "storage"
+  ],
+  "background": {
+    "service_worker": "library.js"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "action": {
+    "default_title": "ChatGPT Folders 设置"
+  }
+}

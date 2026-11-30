@@ -1,0 +1,47 @@
+#cgo-space-manager{
+  box-sizing:border-box;width:min(720px,94vw);max-height:85dvh;margin:auto;padding:0;
+  color:var(--text-primary,CanvasText);background:var(--bg-elevated-secondary,Canvas);
+  border:1px solid color-mix(in srgb,currentColor 14%,transparent);border-radius:18px;
+  box-shadow:0 16px 64px #0003;font:inherit;
+}
+#cgo-space-manager::backdrop{background:var(--modal-backdrop-background,#0005)}
+#cgo-space-manager .cgo-manager-columns{display:grid;grid-template-columns:minmax(115px,32%) minmax(0,1fr);height:min(460px,70dvh)}
+.cgo-spaces-column,.cgo-contents-column{display:flex;flex-direction:column;min-height:0;min-width:0;padding:10px}
+.cgo-spaces-column{border-inline-end:1px solid #8883;background:color-mix(in srgb,CanvasText 2%,transparent)}
+.cgo-space-list,.cgo-folder-list{flex:1;min-height:0;overflow:auto;scrollbar-width:thin}
+.cgo-contents-column h2{padding:5px 8px 10px;margin:0;font-size:16px;font-weight:600;overflow-wrap:anywhere}
+.cgo-manager-heading{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.cgo-manager-heading h2{flex:1;min-width:0;padding-block:5px}
+.cgo-manager-heading button{display:grid;place-items:center;width:30px;height:30px;border-radius:7px;cursor:pointer}
+.cgo-manager-heading button:enabled:hover{background:var(--bg-secondary-ghost-hover,#8882)}
+.cgo-manager-heading button:disabled{opacity:.4;cursor:default}
+.cgo-manager-heading button[hidden]{display:none}
+.cgo-manager-heading .cgo-space-filter:not([hidden]){display:inline-flex;align-items:center;gap:5px;width:auto;padding-inline:7px;font-size:13px;white-space:nowrap}
+.cgo-manager-heading svg{width:16px;height:16px}
+.cgo-contents-column [role=status]:not(:empty){padding:6px 8px;color:var(--text-danger,FireBrick)}
+.cgo-new-space{display:flex;align-items:center;gap:8px;border-radius:8px;min-height:36px;padding:6px 8px;text-align:start;cursor:pointer}
+.cgo-new-space svg{width:16px;height:16px}
+#cgo-space-manager [data-manager-id]{position:relative;display:flex;align-items:center;justify-content:space-between;min-width:0}
+#cgo-space-manager [data-manager-id]>:first-child{display:flex;align-items:center;gap:6px;flex:1;min-width:0}
+#cgo-space-manager [data-manager-id] .truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#cgo-space-manager [data-manager-space] [data-cgo-folder-disclosure],#cgo-space-manager [data-manager-space] [data-cgo-folder-glyph=opened]{display:none}
+#cgo-space-manager [data-manager-space] [data-cgo-folder-glyph=folder]{display:block}
+#cgo-space-manager [data-manager-id]:hover,.cgo-new-space:hover,#cgo-space-manager [aria-pressed=true]{background:var(--bg-secondary-ghost-hover,#8882)}
+#cgo-space-manager [data-manager-hidden]{color:var(--text-tertiary,GrayText)}
+#cgo-space-manager [data-manager-hidden] [data-manager-id]{color:inherit}
+#cgo-space-manager [data-manager-hidden] :is(.truncate,[data-cgo-folder-leading]){color:var(--text-tertiary,GrayText)}
+#cgo-space-manager [data-cgo-folder-menu] button:disabled{color:var(--text-tertiary,GrayText);cursor:default;opacity:.55}
+.cgo-manager-children{margin-inline-start:16px}
+.cgo-folder-list>p{padding:8px;color:var(--text-secondary,GrayText)}
+#cgo-space-manager [data-drop=inside],#cgo-space-manager [data-drop=root]{outline:1px solid var(--border-heavy,currentColor);outline-offset:-1px;border-radius:8px}
+#cgo-space-manager .cgo-folder-actions button{display:grid;place-items:center;border-radius:6px;min-width:24px;min-height:24px}
+#cgo-space-manager .cgo-folder-actions button:hover{background:#8882}
+@media(max-width:540px){.cgo-spaces-column,.cgo-contents-column{padding:5px}.cgo-manager-children{margin-inline-start:9px}#cgo-space-manager .cgo-folder-actions{gap:0;padding-inline-end:1px}}
+[data-cgo-fallback-heading]{display:flex;align-items:center;gap:4px;min-height:var(--height-token-row,36px);padding-inline:var(--padding-row-cell-x,8px) 6px}
+[data-cgo-fallback-heading]>button:first-child{display:flex;align-items:center;gap:4px;flex:1;text-align:start}
+[data-cgo-fallback-heading] button{cursor:pointer}
+[data-cgo-fallback-heading] button svg{width:16px;height:16px}
+[data-cgo-space-toggle][aria-expanded=false] [data-cgo-disclosure]{opacity:1;rotate:-90deg}
+[data-cgo-space-heading] [aria-expanded=true] [data-cgo-fallback-chevron]{transform:rotate(90deg);opacity:0}
+[data-cgo-space-heading]:is(:hover,:focus-within) [data-cgo-fallback-chevron]{opacity:1}
+[data-cgo-folder-menu] [role=menuitem][aria-current=true]{background:var(--bg-secondary,#8882);font-weight:550}
